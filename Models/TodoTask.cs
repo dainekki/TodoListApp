@@ -1,0 +1,15 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace TodoListApp.Models;
+
+public class TodoTask
+{
+    public int Id { get; set; }
+    [Required, MaxLength(150)]
+    public string Title { get; set; } = "";
+    [MaxLength(500)]
+    public string? Description { get; set; }
+    public DateTime CreatedAt { get; set; } = DateTime.Now;
+    public DateTime? DueDate { get; set; }
+    public bool IsCompleted { get; set; }
+}
